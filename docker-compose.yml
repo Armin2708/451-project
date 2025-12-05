@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  betrfood:
+    build: .
+    container_name: betrfood-app
+    ports:
+      - "5000:5000"  # Backend API
+      - "3000:3000"  # Frontend
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - JWT_SECRET=${JWT_SECRET:-your_jwt_secret_change_this}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend/build:/app/frontend/build
+    restart: unless-stopped
+
+volumes:
+  betrfood-data:
